@@ -1,0 +1,38 @@
+# Environment
+.env
+*.env.local
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Data outputs (large, reproducible — exclude from repo)
+data/raw_results.json
+data/research_results.json
+data/verification_results.json
+data/final_results.json
+
+# Keep the apps list and sample (with human verdicts) in version control
+!data/apps.json
+!data/verification_sample.csv
+
+# Playwright
+.playwright/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# macOS
+.DS_Store

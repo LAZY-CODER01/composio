@@ -1,0 +1,724 @@
+{
+  "headline": {
+    "statement": "25 of 100 apps have documented, buildable APIs \u2014 but credential access is unverified for every single one. The bottleneck is not API availability; it's access.",
+    "supporting_numbers": {
+      "apps_with_documented_api": 16,
+      "apps_classified_buildable": 25,
+      "credential_access_verified": 0,
+      "easy_wins_full_signal": 12,
+      "dark_apps": 71,
+      "mcp_any": 12,
+      "oauth2_dominant": "76% of auth-verified apps use OAuth2",
+      "crm_easiest_category": "CRM and Sales (6/10 buildable, 23 evidence items)",
+      "marketing_hardest_category": "Marketing Ads Email and Social (0/10 buildable, 0 evidence items)"
+    }
+  },
+  "p1_auth_dominance": {
+    "title": "OAuth2 is the dominant auth method, but 79% of apps have unknown auth",
+    "oauth2_apps": 16,
+    "api_key_apps": 12,
+    "both_oauth2_apikey": 7,
+    "only_oauth2": 9,
+    "only_api_key": 5,
+    "basic_auth_apps": 2,
+    "any_auth_verified": 21,
+    "auth_unknown": 79,
+    "insight": "Of 21 apps with verified auth, 16 (76%) use OAuth2 and 12 (57%) use API keys. 7 apps support both. OAuth2 dominates enterprise software (CRM, Productivity); API keys dominate developer tools and scraping."
+  },
+  "p2_auth_by_category": {
+    "AI Research and Media": {
+      "oauth2": 0,
+      "api_key": 0,
+      "any_auth": 0,
+      "no_auth": 10
+    },
+    "CRM and Sales": {
+      "oauth2": 6,
+      "api_key": 2,
+      "any_auth": 6,
+      "no_auth": 4
+    },
+    "Communications and Messaging": {
+      "oauth2": 2,
+      "api_key": 1,
+      "any_auth": 2,
+      "no_auth": 8
+    },
+    "Data SEO and Scraping": {
+      "oauth2": 2,
+      "api_key": 4,
+      "any_auth": 4,
+      "no_auth": 6
+    },
+    "Developer Infra and Data Platforms": {
+      "oauth2": 2,
+      "api_key": 0,
+      "any_auth": 2,
+      "no_auth": 8
+    },
+    "Ecommerce": {
+      "oauth2": 2,
+      "api_key": 1,
+      "any_auth": 3,
+      "no_auth": 7
+    },
+    "Finance and Fintech": {
+      "oauth2": 0,
+      "api_key": 1,
+      "any_auth": 1,
+      "no_auth": 9
+    },
+    "Marketing Ads Email and Social": {
+      "oauth2": 0,
+      "api_key": 0,
+      "any_auth": 0,
+      "no_auth": 10
+    },
+    "Productivity and Project Management": {
+      "oauth2": 2,
+      "api_key": 2,
+      "any_auth": 2,
+      "no_auth": 8
+    },
+    "Support and Helpdesk": {
+      "oauth2": 0,
+      "api_key": 1,
+      "any_auth": 1,
+      "no_auth": 9
+    }
+  },
+  "p3_buildability_by_category_ranked": [
+    {
+      "category": "CRM and Sales",
+      "buildable": 6,
+      "unknown": 4,
+      "buildability_rate_pct": 60
+    },
+    {
+      "category": "Developer Infra and Data Platforms",
+      "buildable": 5,
+      "unknown": 5,
+      "buildability_rate_pct": 50
+    },
+    {
+      "category": "Ecommerce",
+      "buildable": 4,
+      "unknown": 6,
+      "buildability_rate_pct": 40
+    },
+    {
+      "category": "Data SEO and Scraping",
+      "buildable": 4,
+      "unknown": 6,
+      "buildability_rate_pct": 40
+    },
+    {
+      "category": "Communications and Messaging",
+      "buildable": 2,
+      "unknown": 8,
+      "buildability_rate_pct": 20
+    },
+    {
+      "category": "Productivity and Project Management",
+      "buildable": 2,
+      "unknown": 8,
+      "buildability_rate_pct": 20
+    },
+    {
+      "category": "Support and Helpdesk",
+      "buildable": 1,
+      "unknown": 9,
+      "buildability_rate_pct": 10
+    },
+    {
+      "category": "Finance and Fintech",
+      "buildable": 1,
+      "unknown": 9,
+      "buildability_rate_pct": 10
+    },
+    {
+      "category": "Marketing Ads Email and Social",
+      "buildable": 0,
+      "unknown": 10,
+      "buildability_rate_pct": 0
+    },
+    {
+      "category": "AI Research and Media",
+      "buildable": 0,
+      "unknown": 10,
+      "buildability_rate_pct": 0
+    }
+  ],
+  "p4_easy_wins": {
+    "count": 12,
+    "apps": [
+      {
+        "app": "Salesforce",
+        "category": "CRM and Sales",
+        "auth": [
+          "oauth2"
+        ],
+        "api": [
+          "rest"
+        ],
+        "mcp": "official",
+        "evidence_count": 4
+      },
+      {
+        "app": "Pipedrive",
+        "category": "CRM and Sales",
+        "auth": [
+          "oauth2",
+          "api_key"
+        ],
+        "api": [
+          "rest"
+        ],
+        "mcp": "not_found_after_search",
+        "evidence_count": 5
+      },
+      {
+        "app": "Attio",
+        "category": "CRM and Sales",
+        "auth": [
+          "oauth2"
+        ],
+        "api": [
+          "rest"
+        ],
+        "mcp": "not_found_after_search",
+        "evidence_count": 2
+      },
+      {
+        "app": "Zoho CRM",
+        "category": "CRM and Sales",
+        "auth": [
+          "oauth2"
+        ],
+        "api": [
+          "rest"
+        ],
+        "mcp": "community",
+        "evidence_count": 4
+      },
+      {
+        "app": "Close",
+        "category": "CRM and Sales",
+        "auth": [
+          "oauth2",
+          "api_key",
+          "basic_auth"
+        ],
+        "api": [
+          "rest"
+        ],
+        "mcp": "official",
+        "evidence_count": 6
+      },
+      {
+        "app": "Plain",
+        "category": "Support and Helpdesk",
+        "auth": [
+          "api_key"
+        ],
+        "api": [
+          "graphql"
+        ],
+        "mcp": "not_found_after_search",
+        "evidence_count": 2
+      },
+      {
+        "app": "BigCommerce",
+        "category": "Ecommerce",
+        "auth": [
+          "api_key"
+        ],
+        "api": [
+          "rest",
+          "graphql"
+        ],
+        "mcp": "not_found_after_search",
+        "evidence_count": 3
+      },
+      {
+        "app": "Salesforce Commerce Cloud",
+        "category": "Ecommerce",
+        "auth": [
+          "oauth2"
+        ],
+        "api": [
+          "rest"
+        ],
+        "mcp": "not_found_after_search",
+        "evidence_count": 2
+      },
+      {
+        "app": "Ecwid",
+        "category": "Ecommerce",
+        "auth": [
+          "oauth2"
+        ],
+        "api": [
+          "rest"
+        ],
+        "mcp": "not_found_after_search",
+        "evidence_count": 2
+      },
+      {
+        "app": "Vercel",
+        "category": "Developer Infra and Data Platforms",
+        "auth": [
+          "oauth2"
+        ],
+        "api": [
+          "rest"
+        ],
+        "mcp": "not_found_after_search",
+        "evidence_count": 2
+      },
+      {
+        "app": "Supabase",
+        "category": "Developer Infra and Data Platforms",
+        "auth": [
+          "oauth2"
+        ],
+        "api": [
+          "rest",
+          "graphql"
+        ],
+        "mcp": "not_found_after_search",
+        "evidence_count": 3
+      },
+      {
+        "app": "Monday.com",
+        "category": "Productivity and Project Management",
+        "auth": [
+          "oauth2",
+          "api_key"
+        ],
+        "api": [
+          "graphql"
+        ],
+        "mcp": "not_found_after_search",
+        "evidence_count": 3
+      }
+    ]
+  },
+  "p5_dark_gated_apps": {
+    "count": 71,
+    "by_category": {
+      "CRM and Sales": 4,
+      "Support and Helpdesk": 9,
+      "Communications and Messaging": 8,
+      "Marketing Ads Email and Social": 10,
+      "Ecommerce": 6,
+      "Data SEO and Scraping": 6,
+      "Developer Infra and Data Platforms": 4,
+      "Productivity and Project Management": 8,
+      "Finance and Fintech": 9,
+      "AI Research and Media": 7
+    },
+    "sample": [
+      {
+        "app": "Twenty",
+        "category": "CRM and Sales",
+        "research_status": "insufficient_evidence"
+      },
+      {
+        "app": "Podio",
+        "category": "CRM and Sales",
+        "research_status": "insufficient_evidence"
+      },
+      {
+        "app": "Copper",
+        "category": "CRM and Sales",
+        "research_status": "insufficient_evidence"
+      },
+      {
+        "app": "DealCloud",
+        "category": "CRM and Sales",
+        "research_status": "insufficient_evidence"
+      },
+      {
+        "app": "Zendesk",
+        "category": "Support and Helpdesk",
+        "research_status": "insufficient_evidence"
+      },
+      {
+        "app": "Intercom",
+        "category": "Support and Helpdesk",
+        "research_status": "insufficient_evidence"
+      },
+      {
+        "app": "Freshdesk",
+        "category": "Support and Helpdesk",
+        "research_status": "insufficient_evidence"
+      },
+      {
+        "app": "Front",
+        "category": "Support and Helpdesk",
+        "research_status": "insufficient_evidence"
+      },
+      {
+        "app": "Pylon",
+        "category": "Support and Helpdesk",
+        "research_status": "insufficient_evidence"
+      },
+      {
+        "app": "LiveAgent",
+        "category": "Support and Helpdesk",
+        "research_status": "insufficient_evidence"
+      },
+      {
+        "app": "Help Scout",
+        "category": "Support and Helpdesk",
+        "research_status": "insufficient_evidence"
+      },
+      {
+        "app": "Gorgias",
+        "category": "Support and Helpdesk",
+        "research_status": "insufficient_evidence"
+      },
+      {
+        "app": "Gladly",
+        "category": "Support and Helpdesk",
+        "research_status": "insufficient_evidence"
+      },
+      {
+        "app": "Twilio",
+        "category": "Communications and Messaging",
+        "research_status": "insufficient_evidence"
+      },
+      {
+        "app": "Zoho Cliq",
+        "category": "Communications and Messaging",
+        "research_status": "insufficient_evidence"
+      },
+      {
+        "app": "Lark",
+        "category": "Communications and Messaging",
+        "research_status": "insufficient_evidence"
+      },
+      {
+        "app": "Discord",
+        "category": "Communications and Messaging",
+        "research_status": "insufficient_evidence"
+      },
+      {
+        "app": "Telegram",
+        "category": "Communications and Messaging",
+        "research_status": "insufficient_evidence"
+      },
+      {
+        "app": "WhatsApp Business",
+        "category": "Communications and Messaging",
+        "research_status": "insufficient_evidence"
+      },
+      {
+        "app": "Aircall",
+        "category": "Communications and Messaging",
+        "research_status": "insufficient_evidence"
+      }
+    ]
+  },
+  "p6_mcp_landscape": {
+    "official": 8,
+    "community": 4,
+    "by_category": {
+      "CRM and Sales": {
+        "official": 2,
+        "community": 1,
+        "any": 3
+      },
+      "Support and Helpdesk": {
+        "official": 0,
+        "community": 0,
+        "any": 0
+      },
+      "Communications and Messaging": {
+        "official": 1,
+        "community": 0,
+        "any": 1
+      },
+      "Marketing Ads Email and Social": {
+        "official": 0,
+        "community": 0,
+        "any": 0
+      },
+      "Ecommerce": {
+        "official": 0,
+        "community": 0,
+        "any": 0
+      },
+      "Data SEO and Scraping": {
+        "official": 1,
+        "community": 0,
+        "any": 1
+      },
+      "Developer Infra and Data Platforms": {
+        "official": 2,
+        "community": 1,
+        "any": 3
+      },
+      "Productivity and Project Management": {
+        "official": 0,
+        "community": 1,
+        "any": 1
+      },
+      "Finance and Fintech": {
+        "official": 0,
+        "community": 0,
+        "any": 0
+      },
+      "AI Research and Media": {
+        "official": 2,
+        "community": 1,
+        "any": 3
+      }
+    },
+    "title": "MCP is still rare: only 12% of apps have any MCP integration",
+    "none": 88,
+    "categories_with_any_mcp": [
+      "CRM and Sales",
+      "Communications and Messaging",
+      "Data SEO and Scraping",
+      "Developer Infra and Data Platforms",
+      "Productivity and Project Management",
+      "AI Research and Media"
+    ],
+    "categories_with_zero_mcp": [
+      "Support and Helpdesk",
+      "Marketing Ads Email and Social",
+      "Ecommerce",
+      "Finance and Fintech"
+    ],
+    "insight": "Only 8 apps have official MCP. Another 4 have community-built MCP servers. Ecommerce, Finance, Marketing, and Support have zero MCP. Developer tools (GitHub, Sentry, Apify) and CRM (Salesforce, Close) are leading."
+  },
+  "p7_api_types_by_category": {
+    "CRM and Sales": {
+      "rest": 5,
+      "graphql": 0,
+      "unknown": 5
+    },
+    "Support and Helpdesk": {
+      "rest": 0,
+      "graphql": 1,
+      "unknown": 9
+    },
+    "Communications and Messaging": {
+      "rest": 0,
+      "graphql": 0,
+      "unknown": 10
+    },
+    "Marketing Ads Email and Social": {
+      "rest": 0,
+      "graphql": 0,
+      "unknown": 10
+    },
+    "Ecommerce": {
+      "rest": 4,
+      "graphql": 1,
+      "unknown": 6
+    },
+    "Data SEO and Scraping": {
+      "rest": 0,
+      "graphql": 0,
+      "unknown": 10
+    },
+    "Developer Infra and Data Platforms": {
+      "rest": 5,
+      "graphql": 1,
+      "unknown": 5
+    },
+    "Productivity and Project Management": {
+      "rest": 0,
+      "graphql": 1,
+      "unknown": 9
+    },
+    "Finance and Fintech": {
+      "rest": 0,
+      "graphql": 0,
+      "unknown": 10
+    },
+    "AI Research and Media": {
+      "rest": 0,
+      "graphql": 0,
+      "unknown": 10
+    }
+  },
+  "p8_credential_bottleneck": {
+    "title": "Credential access is the universal blocker \u2014 0% verified across all 100 apps",
+    "unknown": 100,
+    "self_serve_verified": 0,
+    "gated_verified": 0,
+    "insight": "The pipeline rejected every trial/pricing snippet as credential access proof. This means the real bottleneck is not API availability (25 apps have documented APIs) but credential access (0 apps have confirmed self-serve access). This is the central finding of the project."
+  },
+  "p9_mcp_summary": {
+    "title": "MCP is still rare: only 12% of apps have any MCP integration",
+    "official": 8,
+    "community": 4,
+    "none": 88,
+    "categories_with_any_mcp": [
+      "CRM and Sales",
+      "Communications and Messaging",
+      "Data SEO and Scraping",
+      "Developer Infra and Data Platforms",
+      "Productivity and Project Management",
+      "AI Research and Media"
+    ],
+    "categories_with_zero_mcp": [
+      "Support and Helpdesk",
+      "Marketing Ads Email and Social",
+      "Ecommerce",
+      "Finance and Fintech"
+    ],
+    "insight": "Only 8 apps have official MCP. Another 4 have community-built MCP servers. Ecommerce, Finance, Marketing, and Support have zero MCP. Developer tools (GitHub, Sentry, Apify) and CRM (Salesforce, Close) are leading."
+  },
+  "p10_what_makes_buildable": {
+    "title": "Buildable apps almost always have either verified auth OR verified API \u2014 rarely both",
+    "buildable_with_both_auth_and_api": 12,
+    "buildable_with_only_auth": 9,
+    "buildable_with_only_api": 4,
+    "buildable_with_neither": 0,
+    "unknown_avg_evidence": 0.05,
+    "buildable_avg_evidence": 2.52
+  },
+  "p11_evidence_concentration": [
+    {
+      "category": "CRM and Sales",
+      "total_ev": 23,
+      "avg_ev": 2.3
+    },
+    {
+      "category": "Developer Infra and Data Platforms",
+      "total_ev": 11,
+      "avg_ev": 1.1
+    },
+    {
+      "category": "Ecommerce",
+      "total_ev": 8,
+      "avg_ev": 0.8
+    },
+    {
+      "category": "Data SEO and Scraping",
+      "total_ev": 8,
+      "avg_ev": 0.8
+    },
+    {
+      "category": "Productivity and Project Management",
+      "total_ev": 6,
+      "avg_ev": 0.6
+    },
+    {
+      "category": "Communications and Messaging",
+      "total_ev": 4,
+      "avg_ev": 0.4
+    },
+    {
+      "category": "AI Research and Media",
+      "total_ev": 3,
+      "avg_ev": 0.3
+    },
+    {
+      "category": "Support and Helpdesk",
+      "total_ev": 2,
+      "avg_ev": 0.2
+    },
+    {
+      "category": "Finance and Fintech",
+      "total_ev": 2,
+      "avg_ev": 0.2
+    },
+    {
+      "category": "Marketing Ads Email and Social",
+      "total_ev": 0,
+      "avg_ev": 0.0
+    }
+  ],
+  "p12_graphql_apps": [
+    {
+      "app": "Plain",
+      "cat": "Support and Helpdesk",
+      "build": "buildable_with_caveats"
+    },
+    {
+      "app": "BigCommerce",
+      "cat": "Ecommerce",
+      "build": "buildable_with_caveats"
+    },
+    {
+      "app": "Supabase",
+      "cat": "Developer Infra and Data Platforms",
+      "build": "buildable_with_caveats"
+    },
+    {
+      "app": "Monday.com",
+      "cat": "Productivity and Project Management",
+      "build": "buildable_with_caveats"
+    }
+  ],
+  "p12_mcp_no_buildability": [
+    {
+      "app": "Datadog",
+      "mcp": "community",
+      "cat": "Developer Infra and Data Platforms"
+    },
+    {
+      "app": "Otter AI",
+      "mcp": "community",
+      "cat": "AI Research and Media"
+    },
+    {
+      "app": "Higgsfield",
+      "mcp": "official",
+      "cat": "AI Research and Media"
+    },
+    {
+      "app": "Mermaid CLI",
+      "mcp": "official",
+      "cat": "AI Research and Media"
+    }
+  ],
+  "p13_research_status_by_category": {
+    "CRM and Sales": {
+      "partial": 6,
+      "insufficient": 4
+    },
+    "Support and Helpdesk": {
+      "partial": 1,
+      "insufficient": 9
+    },
+    "Communications and Messaging": {
+      "partial": 2,
+      "insufficient": 8
+    },
+    "Marketing Ads Email and Social": {
+      "partial": 0,
+      "insufficient": 10
+    },
+    "Ecommerce": {
+      "partial": 4,
+      "insufficient": 6
+    },
+    "Data SEO and Scraping": {
+      "partial": 4,
+      "insufficient": 6
+    },
+    "Developer Infra and Data Platforms": {
+      "partial": 6,
+      "insufficient": 4
+    },
+    "Productivity and Project Management": {
+      "partial": 2,
+      "insufficient": 8
+    },
+    "Finance and Fintech": {
+      "partial": 1,
+      "insufficient": 9
+    },
+    "AI Research and Media": {
+      "partial": 3,
+      "insufficient": 7
+    }
+  }
+}

@@ -1,0 +1,724 @@
+{
+  "total_apps": 100,
+  "apps_by_category": {
+    "AI Research and Media": 10,
+    "CRM and Sales": 10,
+    "Communications and Messaging": 10,
+    "Data SEO and Scraping": 10,
+    "Developer Infra and Data Platforms": 10,
+    "Ecommerce": 10,
+    "Finance and Fintech": 10,
+    "Marketing Ads Email and Social": 10,
+    "Productivity and Project Management": 10,
+    "Support and Helpdesk": 10
+  },
+  "research_status": {
+    "partial": 29,
+    "insufficient_evidence": 71
+  },
+  "buildability_distribution": {
+    "buildable_with_caveats": 25,
+    "unknown": 75
+  },
+  "field_coverage": {
+    "description": {
+      "covered": 5,
+      "missing": 95
+    },
+    "auth_methods": {
+      "covered": 21,
+      "missing": 79
+    },
+    "credential_access": {
+      "covered": 0,
+      "missing": 100
+    },
+    "api_types": {
+      "covered": 16,
+      "missing": 84
+    },
+    "api_breadth": {
+      "covered": 2,
+      "missing": 98
+    },
+    "mcp_status": {
+      "covered": 100,
+      "missing": 0
+    },
+    "buildability": {
+      "covered": 25,
+      "missing": 75
+    },
+    "major_api_domains": {
+      "covered": 100,
+      "missing": 0
+    },
+    "evidence": {
+      "covered": 100,
+      "missing": 0
+    }
+  },
+  "auth": {
+    "apps_verified": 21,
+    "apps_unknown": 79,
+    "method_counts": {
+      "oauth2": 16,
+      "api_key": 12,
+      "basic_auth": 2
+    },
+    "combo_counts": {
+      "('oauth2',)": 9,
+      "('api_key', 'oauth2')": 5,
+      "('api_key',)": 5,
+      "('api_key', 'basic_auth', 'oauth2')": 2
+    }
+  },
+  "credential_access": {
+    "unknown": 100
+  },
+  "api": {
+    "type_counts": {
+      "rest": 14,
+      "graphql": 4
+    },
+    "apps_verified": 16,
+    "breadth_counts": {
+      "unknown": 98,
+      "broad": 2
+    }
+  },
+  "mcp": {
+    "status_counts": {
+      "official": 8,
+      "not_found_after_search": 88,
+      "community": 4
+    },
+    "apps_with_mcp": 12,
+    "official_count": 8,
+    "community_count": 4,
+    "apps": [
+      {
+        "app": "Salesforce",
+        "cat": "CRM and Sales",
+        "status": "official",
+        "url": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/hosted-mcp-servers-overview.html"
+      },
+      {
+        "app": "Zoho CRM",
+        "cat": "CRM and Sales",
+        "status": "community",
+        "url": "https://github.com/LokiMCPUniverse/zoho-crm-mcp-server"
+      },
+      {
+        "app": "Close",
+        "cat": "CRM and Sales",
+        "status": "official",
+        "url": "https://developer.close.com"
+      },
+      {
+        "app": "Pumble",
+        "cat": "Communications and Messaging",
+        "status": "official",
+        "url": "https://pumble.com/"
+      },
+      {
+        "app": "Apify",
+        "cat": "Data SEO and Scraping",
+        "status": "official",
+        "url": "https://use-apify.com/docs/what-is-apify"
+      },
+      {
+        "app": "GitHub",
+        "cat": "Developer Infra and Data Platforms",
+        "status": "official",
+        "url": "https://github.com/github/github-mcp-server"
+      },
+      {
+        "app": "Datadog",
+        "cat": "Developer Infra and Data Platforms",
+        "status": "community",
+        "url": "https://github.com/datadog-labs/mcp-server"
+      },
+      {
+        "app": "Sentry",
+        "cat": "Developer Infra and Data Platforms",
+        "status": "official",
+        "url": "https://sentry.io/"
+      },
+      {
+        "app": "Jira",
+        "cat": "Productivity and Project Management",
+        "status": "community",
+        "url": "https://github.com/atlassian/atlassian-mcp-server"
+      },
+      {
+        "app": "Otter AI",
+        "cat": "AI Research and Media",
+        "status": "community",
+        "url": "https://otter.ai/?msockid=3ed25eb0e3a86f09054c4908e2d96e35"
+      },
+      {
+        "app": "Higgsfield",
+        "cat": "AI Research and Media",
+        "status": "official",
+        "url": "https://higgsfield.ai/mcp"
+      },
+      {
+        "app": "Mermaid CLI",
+        "cat": "AI Research and Media",
+        "status": "official",
+        "url": "https://mermaid.ai/"
+      }
+    ]
+  },
+  "evidence": {
+    "total": 67,
+    "avg_per_app": 0.67,
+    "apps_with_zero_evidence": 71,
+    "zero_evidence_apps": [
+      "Ahrefs",
+      "Aircall",
+      "Airtable",
+      "Amazon Selling Partner API",
+      "Asana",
+      "Binance",
+      "Brex",
+      "Bright Data",
+      "Clay",
+      "ClickUp",
+      "Coda",
+      "Consensus",
+      "Copper",
+      "DealCloud",
+      "Devin",
+      "Discord",
+      "Fathom",
+      "Freshdesk",
+      "Front",
+      "Gladly",
+      "GoHighLevel",
+      "Google Ads",
+      "Gorgias",
+      "Grain",
+      "Gumroad",
+      "Harvest",
+      "Help Scout",
+      "Intercom",
+      "Klaviyo",
+      "Lark",
+      "Linear",
+      "LinkedIn Ads",
+      "LiveAgent",
+      "Magento / Adobe Commerce",
+      "Mailchimp",
+      "Meta Ads",
+      "MongoDB Atlas",
+      "Neo4j",
+      "Netlify",
+      "NotebookLM",
+      "Notion",
+      "Paygent Connect",
+      "Pinterest",
+      "PitchBook",
+      "Plaid",
+      "Podio",
+      "Pylon",
+      "QuickBooks",
+      "Ramp",
+      "Reducto",
+      "SE Ranking",
+      "SendGrid",
+      "Sherlock",
+      "Shopify",
+      "Smartsheet",
+      "Snowflake",
+      "Squarespace",
+      "Telegram",
+      "Threads",
+      "Twenty",
+      "Twilio",
+      "Vonage",
+      "Waterfall.io",
+      "WhatsApp Business",
+      "Xero",
+      "YouTube Transcript",
+      "Zendesk",
+      "Zoho Cliq",
+      "fanbasis",
+      "iPayX",
+      "systeme.io"
+    ],
+    "snippet_ok": 67,
+    "snippet_fail": 0,
+    "snippet_integrity_pct": 100.0,
+    "official_source": 59,
+    "third_party_source": 8,
+    "entailment_verified": 62,
+    "entailment_not_verified": 5,
+    "fetch_ok": 67,
+    "fetch_fail": 0,
+    "source_type_counts": {
+      "official_docs": 28,
+      "official_auth_docs": 8,
+      "official_mcp": 7,
+      "official_api_docs": 16,
+      "third_party": 8
+    },
+    "per_app_distribution": {
+      "0": 71,
+      "1": 9,
+      "2": 9,
+      "3": 7,
+      "4": 2,
+      "5": 1,
+      "6": 1
+    },
+    "avg_confidence_w_evidence": 0.843,
+    "avg_confidence_all_apps": 0.245
+  },
+  "integrity": {
+    "duplicates": [],
+    "suspicious_apps": [],
+    "evidence_failures": []
+  },
+  "per_category_patterns": {
+    "AI Research and Media": {
+      "total": 10,
+      "buildable": 0,
+      "has_auth": 0,
+      "has_api": 0,
+      "has_mcp": 3,
+      "oauth": 0,
+      "api_key": 0,
+      "insuff": 7,
+      "partial": 3,
+      "evidence": 3
+    },
+    "CRM and Sales": {
+      "total": 10,
+      "buildable": 6,
+      "has_auth": 6,
+      "has_api": 5,
+      "has_mcp": 3,
+      "oauth": 6,
+      "api_key": 2,
+      "insuff": 4,
+      "partial": 6,
+      "evidence": 23
+    },
+    "Communications and Messaging": {
+      "total": 10,
+      "buildable": 2,
+      "has_auth": 2,
+      "has_api": 0,
+      "has_mcp": 1,
+      "oauth": 2,
+      "api_key": 1,
+      "insuff": 8,
+      "partial": 2,
+      "evidence": 4
+    },
+    "Data SEO and Scraping": {
+      "total": 10,
+      "buildable": 4,
+      "has_auth": 4,
+      "has_api": 0,
+      "has_mcp": 1,
+      "oauth": 2,
+      "api_key": 4,
+      "insuff": 6,
+      "partial": 4,
+      "evidence": 8
+    },
+    "Developer Infra and Data Platforms": {
+      "total": 10,
+      "buildable": 5,
+      "has_auth": 2,
+      "has_api": 5,
+      "has_mcp": 3,
+      "oauth": 2,
+      "api_key": 0,
+      "insuff": 4,
+      "partial": 6,
+      "evidence": 11
+    },
+    "Ecommerce": {
+      "total": 10,
+      "buildable": 4,
+      "has_auth": 3,
+      "has_api": 4,
+      "has_mcp": 0,
+      "oauth": 2,
+      "api_key": 1,
+      "insuff": 6,
+      "partial": 4,
+      "evidence": 8
+    },
+    "Finance and Fintech": {
+      "total": 10,
+      "buildable": 1,
+      "has_auth": 1,
+      "has_api": 0,
+      "has_mcp": 0,
+      "oauth": 0,
+      "api_key": 1,
+      "insuff": 9,
+      "partial": 1,
+      "evidence": 2
+    },
+    "Marketing Ads Email and Social": {
+      "total": 10,
+      "buildable": 0,
+      "has_auth": 0,
+      "has_api": 0,
+      "has_mcp": 0,
+      "oauth": 0,
+      "api_key": 0,
+      "insuff": 10,
+      "partial": 0,
+      "evidence": 0
+    },
+    "Productivity and Project Management": {
+      "total": 10,
+      "buildable": 2,
+      "has_auth": 2,
+      "has_api": 1,
+      "has_mcp": 1,
+      "oauth": 2,
+      "api_key": 2,
+      "insuff": 8,
+      "partial": 2,
+      "evidence": 6
+    },
+    "Support and Helpdesk": {
+      "total": 10,
+      "buildable": 1,
+      "has_auth": 1,
+      "has_api": 1,
+      "has_mcp": 0,
+      "oauth": 0,
+      "api_key": 1,
+      "insuff": 9,
+      "partial": 1,
+      "evidence": 2
+    }
+  },
+  "buildable_apps_detail": [
+    {
+      "app": "Salesforce",
+      "category": "CRM and Sales",
+      "auth": [
+        "oauth2"
+      ],
+      "api": [
+        "rest"
+      ],
+      "mcp": "official",
+      "credential_access": "unknown",
+      "blocker": null
+    },
+    {
+      "app": "HubSpot",
+      "category": "CRM and Sales",
+      "auth": [
+        "oauth2"
+      ],
+      "api": [],
+      "mcp": "not_found_after_search",
+      "credential_access": "unknown",
+      "blocker": null
+    },
+    {
+      "app": "Pipedrive",
+      "category": "CRM and Sales",
+      "auth": [
+        "oauth2",
+        "api_key"
+      ],
+      "api": [
+        "rest"
+      ],
+      "mcp": "not_found_after_search",
+      "credential_access": "unknown",
+      "blocker": null
+    },
+    {
+      "app": "Attio",
+      "category": "CRM and Sales",
+      "auth": [
+        "oauth2"
+      ],
+      "api": [
+        "rest"
+      ],
+      "mcp": "not_found_after_search",
+      "credential_access": "unknown",
+      "blocker": null
+    },
+    {
+      "app": "Zoho CRM",
+      "category": "CRM and Sales",
+      "auth": [
+        "oauth2"
+      ],
+      "api": [
+        "rest"
+      ],
+      "mcp": "community",
+      "credential_access": "unknown",
+      "blocker": null
+    },
+    {
+      "app": "Close",
+      "category": "CRM and Sales",
+      "auth": [
+        "oauth2",
+        "api_key",
+        "basic_auth"
+      ],
+      "api": [
+        "rest"
+      ],
+      "mcp": "official",
+      "credential_access": "unknown",
+      "blocker": null
+    },
+    {
+      "app": "Plain",
+      "category": "Support and Helpdesk",
+      "auth": [
+        "api_key"
+      ],
+      "api": [
+        "graphql"
+      ],
+      "mcp": "not_found_after_search",
+      "credential_access": "unknown",
+      "blocker": null
+    },
+    {
+      "app": "Slack",
+      "category": "Communications and Messaging",
+      "auth": [
+        "oauth2"
+      ],
+      "api": [],
+      "mcp": "not_found_after_search",
+      "credential_access": "unknown",
+      "blocker": null
+    },
+    {
+      "app": "Pumble",
+      "category": "Communications and Messaging",
+      "auth": [
+        "oauth2",
+        "api_key"
+      ],
+      "api": [],
+      "mcp": "official",
+      "credential_access": "unknown",
+      "blocker": null
+    },
+    {
+      "app": "WooCommerce",
+      "category": "Ecommerce",
+      "auth": [],
+      "api": [
+        "rest"
+      ],
+      "mcp": "not_found_after_search",
+      "credential_access": "unknown",
+      "blocker": null
+    },
+    {
+      "app": "BigCommerce",
+      "category": "Ecommerce",
+      "auth": [
+        "api_key"
+      ],
+      "api": [
+        "rest",
+        "graphql"
+      ],
+      "mcp": "not_found_after_search",
+      "credential_access": "unknown",
+      "blocker": null
+    },
+    {
+      "app": "Salesforce Commerce Cloud",
+      "category": "Ecommerce",
+      "auth": [
+        "oauth2"
+      ],
+      "api": [
+        "rest"
+      ],
+      "mcp": "not_found_after_search",
+      "credential_access": "unknown",
+      "blocker": null
+    },
+    {
+      "app": "Ecwid",
+      "category": "Ecommerce",
+      "auth": [
+        "oauth2"
+      ],
+      "api": [
+        "rest"
+      ],
+      "mcp": "not_found_after_search",
+      "credential_access": "unknown",
+      "blocker": null
+    },
+    {
+      "app": "DataForSEO",
+      "category": "Data SEO and Scraping",
+      "auth": [
+        "oauth2",
+        "api_key",
+        "basic_auth"
+      ],
+      "api": [],
+      "mcp": "not_found_after_search",
+      "credential_access": "unknown",
+      "blocker": null
+    },
+    {
+      "app": "MrScraper",
+      "category": "Data SEO and Scraping",
+      "auth": [
+        "api_key"
+      ],
+      "api": [],
+      "mcp": "not_found_after_search",
+      "credential_access": "unknown",
+      "blocker": null
+    },
+    {
+      "app": "Apify",
+      "category": "Data SEO and Scraping",
+      "auth": [
+        "oauth2",
+        "api_key"
+      ],
+      "api": [],
+      "mcp": "official",
+      "credential_access": "unknown",
+      "blocker": null
+    },
+    {
+      "app": "Firecrawl",
+      "category": "Data SEO and Scraping",
+      "auth": [
+        "api_key"
+      ],
+      "api": [],
+      "mcp": "not_found_after_search",
+      "credential_access": "unknown",
+      "blocker": null
+    },
+    {
+      "app": "GitHub",
+      "category": "Developer Infra and Data Platforms",
+      "auth": [],
+      "api": [
+        "rest"
+      ],
+      "mcp": "official",
+      "credential_access": "unknown",
+      "blocker": null
+    },
+    {
+      "app": "Vercel",
+      "category": "Developer Infra and Data Platforms",
+      "auth": [
+        "oauth2"
+      ],
+      "api": [
+        "rest"
+      ],
+      "mcp": "not_found_after_search",
+      "credential_access": "unknown",
+      "blocker": null
+    },
+    {
+      "app": "Cloudflare",
+      "category": "Developer Infra and Data Platforms",
+      "auth": [],
+      "api": [
+        "rest"
+      ],
+      "mcp": "not_found_after_search",
+      "credential_access": "unknown",
+      "blocker": null
+    },
+    {
+      "app": "Supabase",
+      "category": "Developer Infra and Data Platforms",
+      "auth": [
+        "oauth2"
+      ],
+      "api": [
+        "rest",
+        "graphql"
+      ],
+      "mcp": "not_found_after_search",
+      "credential_access": "unknown",
+      "blocker": null
+    },
+    {
+      "app": "Sentry",
+      "category": "Developer Infra and Data Platforms",
+      "auth": [],
+      "api": [
+        "rest"
+      ],
+      "mcp": "official",
+      "credential_access": "unknown",
+      "blocker": null
+    },
+    {
+      "app": "Jira",
+      "category": "Productivity and Project Management",
+      "auth": [
+        "oauth2",
+        "api_key"
+      ],
+      "api": [],
+      "mcp": "community",
+      "credential_access": "unknown",
+      "blocker": null
+    },
+    {
+      "app": "Monday.com",
+      "category": "Productivity and Project Management",
+      "auth": [
+        "oauth2",
+        "api_key"
+      ],
+      "api": [
+        "graphql"
+      ],
+      "mcp": "not_found_after_search",
+      "credential_access": "unknown",
+      "blocker": null
+    },
+    {
+      "app": "Stripe",
+      "category": "Finance and Fintech",
+      "auth": [
+        "api_key"
+      ],
+      "api": [],
+      "mcp": "not_found_after_search",
+      "credential_access": "unknown",
+      "blocker": null
+    }
+  ],
+  "deterministic_rejections_from_pipeline": {
+    "credential_trial_mismatches_rejected": 82,
+    "false_positive_evidence_rejected": 283,
+    "official_source_replacements": 0,
+    "question_passages_rejected": 23
+  }
+}

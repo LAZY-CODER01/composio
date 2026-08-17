@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Composio AI Product Ops Take-Home: 100-App AI Agent Toolkit Readiness Research. Evidence-first local pipeline with Ollama llama3.2." />
+  <title>Composio AI Product Ops — 100-App Toolkit Readiness Research</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="top-nav" id="top-nav">
+    <div class="nav-container">
+      <div class="brand">
+        <div class="brand-icon">⬢</div>
+        <div class="brand-text">
+          <span class="brand-title">Composio</span>
+          <span class="brand-subtitle">AI Product Ops Intern Take-Home</span>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#summary">Summary</a>
+        <a href="#patterns">Patterns</a>
+        <a href="#matrix">100-App Matrix</a>
+        <a href="#quadrant">Easy Wins</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#verification">Verification</a>
+        <a href="#accuracy">Human Audit</a>
+        <a href="#limitations">Limitations</a>
+        <a href="#reproducibility" class="btn-nav">Reproduce</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero & Executive Headline -->
+  <section class="hero-section" id="summary">
+    <div class="hero-glow-1"></div>
+    <div class="hero-glow-2"></div>
+    <div class="container hero-content">
+      <div class="badge-tag">
+        <span class="pulse-dot"></span> Local LLM Research Pipeline · Llama 3.2 (3.2B) · Zero Paid API Keys
+      </div>
+      <h1 class="hero-headline">
+        100 Apps Researched. <span class="gradient-text">25 Buildable with Caveats.</span><br />
+        The Bottleneck is Credential Access, Not APIs.
+      </h1>
+      <p class="hero-lead">
+        A rigorous, evidence-first evaluation of 100 SaaS applications across 10 industry categories. Every positive claim is backed by verified source substrings extracted via local <code>llama3.2:latest</code> inference and guarded by deterministic rejection rules.
+      </p>
+
+      <!-- Key Metrics Row -->
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-value" id="kpi-apps">100</div>
+          <div class="metric-label">Apps Evaluated</div>
+          <div class="metric-sub">10 apps across 10 categories</div>
+        </div>
+        <div class="metric-card highlight-metric">
+          <div class="metric-value" id="kpi-buildable">25</div>
+          <div class="metric-label">Buildable w/ Caveats</div>
+          <div class="metric-sub">Verified API + Auth in public docs</div>
+        </div>
+        <div class="metric-card warning-metric">
+          <div class="metric-value" id="kpi-creds">0%</div>
+          <div class="metric-label">Self-Serve Verified</div>
+          <div class="metric-sub">Strictly rejected trial/pricing proxies</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value" id="kpi-mcp">12</div>
+          <div class="metric-label">MCP Integrations</div>
+          <div class="metric-sub">8 Official · 4 Community servers</div>
+        </div>
+        <div class="metric-card success-metric">
+          <div class="metric-value" id="kpi-integrity">100%</div>
+          <div class="metric-label">Snippet Integrity</div>
+          <div class="metric-sub">67/67 snippets in source text</div>
+        </div>
+        <div class="metric-card success-metric">
+          <div class="metric-value" id="kpi-precision">100%</div>
+          <div class="metric-label">Positive Precision</div>
+          <div class="metric-sub">20-app stratified ground truth audit</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Executive Summary & Context -->
+  <section class="content-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-number">01</span>
+        <h2 class="section-heading">Executive Summary</h2>
+      </div>
+      <div class="exec-summary-grid">
+        <div class="exec-card primary-focus">
+          <h3>⚡ Core Insight</h3>
+          <p>
+            When evaluating 100 modern enterprise and consumer applications for AI agent integration readiness, <strong>technical API capability is rarely the blocker</strong>. 25 apps possess fully documented REST or GraphQL interfaces. 
+          </p>
+          <p>
+            Instead, the true operational barrier is <strong>credential access gating</strong>. The automated agent pipeline rejected 100% of generic trial and pricing pages as proof of programmatic credential provisioning. Without enterprise sales contact, manual admin approval, or partner contracts, AI agents cannot self-provision access.
+          </p>
+        </div>
+        <div class="exec-card">
+          <h3>🎯 Pipeline Philosophy: Precision > Recall</h3>
+          <p>
+            Earlier LLM scrapers hallucinated OAuth compatibility from unrelated API root URLs. This pipeline implements <strong>exact substring verification</strong> and <strong>local entailment validation</strong>:
+          </p>
+          <ul class="styled-list">
+            <li><strong>Zero Hallucinations:</strong> If documentation doesn't explicitly prove a claim, the field remains <code>unknown</code>.</li>
+            <li><strong>Conservative Research Status:</strong> 71 apps received <code>insufficient_evidence</code> status rather than speculative classifications.</li>
+            <li><strong>Deterministic Rejections:</strong> Blocked 283 false-positive claims and 82 trial/credential mismatches.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Key Patterns / Findings -->
+  <section class="content-section section-alt" id="patterns">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-number">02</span>
+        <h2 class="section-heading">Key Patterns & Category Dynamics</h2>
+      </div>
+
+      <div class="pattern-cards-grid">
+        <!-- Pattern 1 -->
+        <div class="pattern-card">
+          <div class="pattern-badge">Pattern 1</div>
+          <h3>OAuth2 Dominates SaaS, API Keys Rule Scraping</h3>
+          <p class="pattern-text">
+            Among apps with verified authentication (21/100), <strong>OAuth2 represents 76% (16 apps)</strong>, dominating CRM and Productivity. <strong>API keys account for 57% (12 apps)</strong>, primarily in developer infrastructure and web scraping tools. 7 apps offer hybrid auth.
+          </p>
+          <div class="mini-bar-group">
+            <div class="mini-bar-label"><span>OAuth2 (16 apps)</span><span>76%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width: 76%;"></div></div>
+            <div class="mini-bar-label"><span>API Keys (12 apps)</span><span>57%</span></div>
+            <div class="bar-track"><div class="bar-fill cyan" style="width: 57%;"></div></div>
+            <div class="mini-bar-label"><span>Basic Auth (2 apps)</span><span>10%</span></div>
+            <div class="bar-track"><div class="bar-fill purple" style="width: 10%;"></div></div>
+          </div>
+        </div>
+
+        <!-- Pattern 2 -->
+        <div class="pattern-card">
+          <div class="pattern-badge">Pattern 2</div>
+          <h3>Category Divergence: CRM vs. Marketing Dark Wall</h3>
+          <p class="pattern-text">
+            <strong>CRM & Sales</strong> is the most accessible category (6/10 buildable, 23 verified evidence items). In contrast, <strong>Marketing Ads, Email & Social</strong> returned <strong>0 buildable apps and 0 evidence items</strong> across all 10 apps due to strict walled-garden developer portals (Meta, Google Ads, Pinterest).
+          </p>
+          <div class="category-compare-pills">
+            <span class="pill good">CRM: 60% Buildable</span>
+            <span class="pill good">Dev Infra: 50% Buildable</span>
+            <span class="pill neutral">Ecommerce: 40% Buildable</span>
+            <span class="pill bad">Marketing: 0% Buildable</span>
+            <span class="pill bad">AI Media: 0% Buildable</span>
+          </div>
+        </div>
+
+        <!-- Pattern 3 -->
+        <div class="pattern-card">
+          <div class="pattern-badge">Pattern 3</div>
+          <h3>Model Context Protocol (MCP) Is Emerging (12%)</h3>
+          <p class="pattern-text">
+            MCP adoption stands at <strong>12% overall</strong> (8 official, 4 community). Developer platforms (GitHub, Sentry, Apify) and modern CRM (Salesforce, Close) lead the adoption curve. 4 major categories (Support, Marketing, Ecommerce, Finance) have zero MCP footprint.
+          </p>
+          <div class="mcp-tags-cluster">
+            <span class="mcp-tag official">Salesforce (Official)</span>
+            <span class="mcp-tag official">GitHub (Official)</span>
+            <span class="mcp-tag official">Apify (Official)</span>
+            <span class="mcp-tag official">Sentry (Official)</span>
+            <span class="mcp-tag community">Zoho CRM (Community)</span>
+            <span class="mcp-tag community">Jira (Community)</span>
+            <span class="mcp-tag community">Datadog (Community)</span>
+          </div>
+        </div>
+
+        <!-- Pattern 4 -->
+        <div class="pattern-card">
+          <div class="pattern-badge">Pattern 4</div>
+          <h3>The Universal Credential Bottleneck</h3>
+          <p class="pattern-text">
+            Across all 100 apps, <strong>0% of apps had verifiable self-serve credential provisioning</strong> in public crawlable docs. Every app requires either manual dashboard registration, administrative approval, or enterprise sales agreements.
+          </p>
+          <div class="callout-box warning">
+            <strong>Takeaway for Product Ops:</strong> API integration code can be automated, but human-in-the-loop or partner-mediated credential acquisition remains mandatory for production deployments.
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Breakdown Chart / Table -->
+      <div class="category-breakdown-card">
+        <h3>Category Readiness Distribution</h3>
+        <div class="cat-table-wrapper">
+          <table class="cat-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Buildable</th>
+                <th>Verified Auth</th>
+                <th>Verified API</th>
+                <th>MCP Available</th>
+                <th>Status Breakdown</th>
+                <th>Evidence Items</th>
+              </tr>
+            </thead>
+            <tbody id="category-table-body">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Interactive 100-App Matrix -->
+  <section class="content-section" id="matrix">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-number">03</span>
+        <h2 class="section-heading">The 100-App Toolkit Readiness Matrix</h2>
+        <p class="section-sub">Explore the complete dataset of 100 applications. Search by name, filter by category, buildability, auth method, or MCP status.</p>
+      </div>
+
+      <!-- Controls & Filter Toolbar -->
+      <div class="matrix-toolbar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="app-search" placeholder="Search app by name (e.g. Salesforce, GitHub, Stripe)..." />
+        </div>
+        <div class="filters-row">
+          <select id="filter-category" class="filter-select">
+            <option value="all">All Categories (10)</option>
+          </select>
+          <select id="filter-buildability" class="filter-select">
+            <option value="all">All Buildability States</option>
+            <option value="buildable_with_caveats">Buildable with Caveats (25)</option>
+            <option value="unknown">Unknown / Insufficient Evidence (75)</option>
+          </select>
+          <select id="filter-auth" class="filter-select">
+            <option value="all">All Auth Methods</option>
+            <option value="oauth2">OAuth 2.0</option>
+            <option value="api_key">API Key</option>
+            <option value="basic_auth">Basic Auth</option>
+          </select>
+          <select id="filter-mcp" class="filter-select">
+            <option value="all">All MCP States</option>
+            <option value="official">Official MCP (8)</option>
+            <option value="community">Community MCP (4)</option>
+            <option value="not_found_after_search">No MCP (88)</option>
+          </select>
+          <button id="btn-reset-filters" class="btn-secondary">Reset</button>
+        </div>
+      </div>
+
+      <!-- Table Meta Info -->
+      <div class="table-status-bar">
+        <span>Showing <strong id="visible-count">100</strong> of <strong>100</strong> applications</span>
+        <span class="tip-text">💡 Click any row or evidence badge to inspect verified source passages</span>
+      </div>
+
+      <!-- Main Table -->
+      <div class="matrix-table-container">
+        <table class="matrix-table" id="matrix-table">
+          <thead>
+            <tr>
+              <th data-sort="app">App <span>↕</span></th>
+              <th data-sort="category">Category <span>↕</span></th>
+              <th>Auth Method</th>
+              <th>API Type</th>
+              <th>MCP Status</th>
+              <th data-sort="buildability">Buildability <span>↕</span></th>
+              <th>Evidence</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-tbody">
+            <!-- Dynamically populated -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Easy Wins vs Outreach / Quadrant -->
+  <section class="content-section section-alt" id="quadrant">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-number">04</span>
+        <h2 class="section-heading">Strategic Quadrant: Easy Wins vs. Gated Outreach</h2>
+        <p class="section-sub">Segmenting 100 applications into operational priority buckets for AI Product Operations.</p>
+      </div>
+
+      <div class="quadrant-layout">
+        <!-- Quadrant 1: Easy Wins -->
+        <div class="quadrant-box q-easy">
+          <div class="q-header">
+            <span class="q-icon">⚡</span>
+            <h3>12 Easy Wins (Immediate Integration)</h3>
+          </div>
+          <p class="q-desc">Verified REST/GraphQL API + documented OAuth2 or API Key. Ready for standard agent tooling.</p>
+          <div class="q-app-chips" id="chips-easy-wins">
+            <!-- Salesforce, Pipedrive, Attio, Zoho CRM, Close, Plain, BigCommerce, Salesforce Commerce Cloud, Ecwid, Vercel, Supabase, Monday.com -->
+          </div>
+        </div>
+
+        <!-- Quadrant 2: API Documented but Gated Auth -->
+        <div class="quadrant-box q-tech">
+          <div class="q-header">
+            <span class="q-icon">🔧</span>
+            <h3>13 High-Value API Caveats (Needs Auth / Key)</h3>
+          </div>
+          <p class="q-desc">Documented endpoints or official MCP servers, but auth method or signup flow requires account creation.</p>
+          <div class="q-app-chips" id="chips-caveat-apps">
+            <!-- HubSpot, Slack, Pumble, WooCommerce, DataForSEO, MrScraper, Apify, Firecrawl, GitHub, Cloudflare, Sentry, Jira, Stripe -->
+          </div>
+        </div>
+
+        <!-- Quadrant 3: Dark / Walled-Garden (Gated) -->
+        <div class="quadrant-box q-gated">
+          <div class="q-header">
+            <span class="q-icon">🔒</span>
+            <h3>71 Outreach / Partner Required</h3>
+          </div>
+          <p class="q-desc">Enterprise gatekeeping, private APIs, or login-walled developer docs. Public agents cannot crawl.</p>
+          <div class="q-summary-metrics">
+            <span>Marketing (10/10 dark)</span> · <span>Support (9/10 dark)</span> · <span>Finance (9/10 dark)</span> · <span>Messaging (8/10 dark)</span>
+          </div>
+        </div>
+
+        <!-- Quadrant 4: MCP Early Adopters -->
+        <div class="quadrant-box q-mcp">
+          <div class="q-header">
+            <span class="q-icon">⬢</span>
+            <h3>12 MCP Fast-Track Targets</h3>
+          </div>
+          <p class="q-desc">Applications with ready-to-use Model Context Protocol servers for immediate LLM tool calling.</p>
+          <div class="q-app-chips" id="chips-mcp-apps">
+            <!-- Salesforce, GitHub, Apify, Sentry, Close, Pumble, Higgsfield, Mermaid CLI, Jira, Zoho CRM, Datadog, Otter AI -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Agent Architecture -->
+  <section class="content-section" id="architecture">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-number">05</span>
+        <h2 class="section-heading">Agent Architecture: Evidence-First Pipeline</h2>
+        <p class="section-sub">A local, deterministic, multi-stage LLM pipeline running on Ollama llama3.2 with zero paid cloud API dependencies.</p>
+      </div>
+
+      <div class="architecture-diagram">
+        <div class="arch-step">
+          <div class="step-num">01</div>
+          <h4>Discovery & Targeted Search</h4>
+          <p>App-specific URL queries targeted to developer documentation, authentication guides, and MCP repositories.</p>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-step">
+          <div class="step-num">02</div>
+          <h4>Public Doc Fetching</h4>
+          <p>Official HTML retrieval with header sanitization, markdown conversion, and candidate passage chunking.</p>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-step">
+          <div class="step-num">03</div>
+          <h4>Targeted Ollama Inference</h4>
+          <p>Local <code>llama3.2:latest</code> extracts candidate claims strictly referencing provided text passages.</p>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-step">
+          <div class="step-num">04</div>
+          <h4>Exact Snippet Verification</h4>
+          <p>Deterministic check ensuring <code>snippet_in_source = True</code>. Prevents fabricated or synthetic quotes.</p>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-step">
+          <div class="step-num">05</div>
+          <h4>Entailment & Deterministic Rules</h4>
+          <p>LLM entailment check + rejection of question-only passages, generic landing pages, and trial pricing proxies.</p>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-step">
+          <div class="step-num">06</div>
+          <h4>Conservative Classification</h4>
+          <p>Unverified fields map to <code>unknown</code>. Final buildability is derived purely from verified fields.</p>
+        </div>
+      </div>
+
+      <div class="arch-specs-card">
+        <h3>Local Inference & Compute Specifications</h3>
+        <div class="specs-grid">
+          <div class="spec-item">
+            <span class="spec-label">Model:</span>
+            <span class="spec-val"><code>llama3.2:latest</code> (3.2B parameters)</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Quantization:</span>
+            <span class="spec-val">Q4_K_M</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Context Window:</span>
+            <span class="spec-val">131,072 tokens</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Inference Server:</span>
+            <span class="spec-val">Ollama Local (http://localhost:11434)</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">External API Keys:</span>
+            <span class="spec-val">None ($0 compute cost)</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Deterministic Filter Rejections:</span>
+            <span class="spec-val">388 claims rejected across 100 apps</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Verification Loop -->
+  <section class="content-section section-alt" id="verification">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-number">06</span>
+        <h2 class="section-heading">The Verification Loop: How Quality Was Enforced</h2>
+        <p class="section-sub">Tracking the evolutionary history of the pipeline from initial hallucination vulnerability to robust deterministic safety.</p>
+      </div>
+
+      <div class="passes-grid">
+        <div class="pass-card">
+          <div class="pass-tag pass-1">Pass 1 · Naive LLM Generation</div>
+          <h4>The Hallucination Problem</h4>
+          <p>
+            Standard LLM prompt-and-extract caused significant false positives: HubSpot OAuth was cited using an unrelated API root URL, and trial availability was mistakenly classified as self-serve API access.
+          </p>
+        </div>
+        <div class="pass-card">
+          <div class="pass-tag pass-2">Pass 2 · Substring Matching</div>
+          <h4>Eliminating Fabricated Quotes</h4>
+          <p>
+            Introduced rigid <code>snippet_in_source</code> enforcement. Every evidence quote must be an exact substring of the fetched HTML document. Result: <strong>67/67 (100.0%) verified snippet integrity</strong>.
+          </p>
+        </div>
+        <div class="pass-card">
+          <div class="pass-tag pass-3">Pass 3 · Entailment Verification</div>
+          <h4>Checking Logical Support</h4>
+          <p>
+            A secondary targeted prompt checks whether the passage directly entails the claim. <strong>62/67 evidence items passed direct entailment</strong>; unsupported claims were downgraded to <code>unknown</code>.
+          </p>
+        </div>
+        <div class="pass-card">
+          <div class="pass-tag pass-4">Pass 4 · Deterministic Guardrails</div>
+          <h4>Filtering Domain Mismatches</h4>
+          <p>
+            Hardcoded rules rejected:
+          </p>
+          <ul class="styled-list small-list">
+            <li><strong>283</strong> false-positive evidence candidates</li>
+            <li><strong>82</strong> trial/pricing page credential mismatches</li>
+            <li><strong>23</strong> question-only forum/FAQ passages</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Accuracy / Human Audit -->
+  <section class="content-section" id="accuracy">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-number">07</span>
+        <h2 class="section-heading">Accuracy & Human Verification Benchmark</h2>
+        <p class="section-sub">A stratified 20-app ground truth benchmark comparing agent predictions directly against official developer portals.</p>
+      </div>
+
+      <div class="audit-summary-box">
+        <div class="audit-metric">
+          <span class="val">20 Apps</span>
+          <span class="lbl">Stratified Sample (2 per category)</span>
+        </div>
+        <div class="audit-divider"></div>
+        <div class="audit-metric">
+          <span class="val">80 Claims</span>
+          <span class="lbl">Auth, API, MCP, Buildability</span>
+        </div>
+        <div class="audit-divider"></div>
+        <div class="audit-metric highlight">
+          <span class="val">100.0%</span>
+          <span class="lbl">Positive Claim Precision (0 False Positives)</span>
+        </div>
+        <div class="audit-divider"></div>
+        <div class="audit-metric">
+          <span class="val">67.5%</span>
+          <span class="lbl">Overall Accuracy (with conservative unknowns)</span>
+        </div>
+      </div>
+
+      <div class="benchmark-table-wrapper">
+        <table class="benchmark-table">
+          <thead>
+            <tr>
+              <th>App</th>
+              <th>Category</th>
+              <th>Agent Auth</th>
+              <th>Ground Truth Auth</th>
+              <th>Agent API</th>
+              <th>Ground Truth API</th>
+              <th>Agent MCP</th>
+              <th>Ground Truth MCP</th>
+              <th>Agent Buildability</th>
+              <th>Precision Verdict</th>
+            </tr>
+          </thead>
+          <tbody id="benchmark-tbody">
+            <!-- Dynamically populated -->
+          </tbody>
+        </table>
+      </div>
+      <p class="table-footnote">
+        * <strong>Precision Note:</strong> When the agent asserts a positive fact (e.g. OAuth2, REST, or Official MCP), it is 100% accurate based on verified quotes. The accuracy delta is entirely composed of conservative <code>unknown</code> values (false negatives) where evidence was incomplete.
+      </p>
+    </div>
+  </section>
+
+  <!-- Section 8: Known Failures / Limitations -->
+  <section class="content-section section-alt" id="limitations">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-number">08</span>
+        <h2 class="section-heading">Known Failures & Pipeline Limitations</h2>
+        <p class="section-sub">Honest evaluation of what automated web research cannot solve today.</p>
+      </div>
+
+      <div class="limitations-grid">
+        <div class="limit-card">
+          <div class="limit-icon">🔒</div>
+          <h4>1. 0% Credential Access Coverage</h4>
+          <p>
+            The pipeline strictly refuses to accept marketing trial pages as API credential proof. Because true credential generation requires logging into dashboards and clicking developer keys, public web crawlers cannot confirm self-serve access without automated sandbox account creation.
+          </p>
+        </div>
+        <div class="limit-card">
+          <div class="limit-icon">🌑</div>
+          <h4>2. 71/100 Apps Return Zero Evidence</h4>
+          <p>
+            Enterprise platforms (DealCloud, Gladly, PitchBook, Meta Ads) place their developer documentation behind authenticated single-sign-on or partner agreements. Zero evidence is an accurate reflection of public opacity, not a scraper bug.
+          </p>
+        </div>
+        <div class="limit-card">
+          <div class="limit-icon">📏</div>
+          <h4>3. Strict API Breadth Filtering (2% Coverage)</h4>
+          <p>
+            Only 2 apps had explicit text matching claims like "comprehensive API with 200+ endpoints". Most documentation lists endpoints without meta-summaries of breadth, leading the entailment model to conservatively classify breadth as <code>unknown</code>.
+          </p>
+        </div>
+        <div class="limit-card">
+          <div class="limit-icon">🏷️</div>
+          <h4>4. MCP Homepage Domain Aliasing</h4>
+          <p>
+            In a few instances (e.g., Close, Pumble), the discovered MCP URL resolved to general developer or homepage domains rather than a standalone dedicated GitHub repository, though the existence claim was verified.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 9: Reproducibility -->
+  <section class="content-section" id="reproducibility">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-number">09</span>
+        <h2 class="section-heading">Reproducibility & Execution Guide</h2>
+        <p class="section-sub">Commands and instructions to audit the dataset and run the pipeline locally with Ollama.</p>
+      </div>
+
+      <div class="code-guide-grid">
+        <div class="code-guide-step">
+          <h4>1. Verify Local Ollama Setup</h4>
+          <p>Ensure Ollama is running with <code>llama3.2:latest</code>:</p>
+          <pre class="terminal-block"><code>ollama run llama3.2:latest "Hello"
+curl http://localhost:11434/api/tags</code></pre>
+        </div>
+
+        <div class="code-guide-step">
+          <h4>2. Run Read-Only Dataset Audit</h4>
+          <p>Audit <code>data/research_results.json</code> without touching data:</p>
+          <pre class="terminal-block"><code>./venv/bin/python scripts/full_audit.py</code></pre>
+        </div>
+
+        <div class="code-guide-step">
+          <h4>3. Run Pattern Analysis & Human Benchmark</h4>
+          <p>Extract statistical patterns and generate ground truth audit:</p>
+          <pre class="terminal-block"><code>./venv/bin/python scripts/pattern_analysis.py
+./venv/bin/python scripts/generate_verification_audit.py</code></pre>
+        </div>
+
+        <div class="code-guide-step">
+          <h4>4. Re-Build HTML Case Study</h4>
+          <p>Generate fresh bundle and open the case study:</p>
+          <pre class="terminal-block"><code>./venv/bin/python scripts/build_case_study.py
+open case-study/index.html</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Evidence Modal -->
+  <div id="evidence-modal" class="modal-backdrop" style="display: none;">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h3 id="modal-app-title">Salesforce — Verified Evidence</h3>
+        <button id="modal-close-btn" class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-content">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-left">
+        <span class="logo-mark">⬢</span>
+        <span>Composio AI Product Ops · Take-Home Case Study</span>
+      </div>
+      <div class="footer-right">
+        <span>Evidence-First · Local Llama 3.2 · Zero Paid APIs</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

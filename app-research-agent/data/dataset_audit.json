@@ -1,0 +1,185 @@
+{
+  "total_apps": 100,
+  "apps_by_category": {
+    "AI Research and Media": 10,
+    "CRM and Sales": 10,
+    "Communications and Messaging": 10,
+    "Data SEO and Scraping": 10,
+    "Developer Infra and Data Platforms": 10,
+    "Ecommerce": 10,
+    "Finance and Fintech": 10,
+    "Marketing Ads Email and Social": 10,
+    "Productivity and Project Management": 10,
+    "Support and Helpdesk": 10
+  },
+  "research_status": {
+    "insufficient_evidence": 71,
+    "partial": 29
+  },
+  "auth_method_distribution": {
+    "api_key": 12,
+    "basic_auth": 2,
+    "oauth2": 16,
+    "unknown": 79
+  },
+  "credential_access_distribution": {
+    "unknown": 100
+  },
+  "api_type_distribution": {
+    "graphql": 4,
+    "rest": 14,
+    "unknown": 84
+  },
+  "api_breadth_distribution": {
+    "broad": 2,
+    "unknown": 98
+  },
+  "mcp_distribution": {
+    "community": 4,
+    "not_found_after_search": 88,
+    "official": 8
+  },
+  "buildability_distribution": {
+    "buildable_with_caveats": 25,
+    "unknown": 75
+  },
+  "field_coverage": {
+    "description": {
+      "known": 5,
+      "verified_or_derived": 5
+    },
+    "auth_methods": {
+      "known": 21,
+      "verified_or_derived": 21
+    },
+    "credential_access": {
+      "known": 0,
+      "verified_or_derived": 0
+    },
+    "api_types": {
+      "known": 16,
+      "verified_or_derived": 16
+    },
+    "api_breadth": {
+      "known": 2,
+      "verified_or_derived": 2
+    },
+    "mcp_status": {
+      "known": 100,
+      "verified_or_derived": 12
+    },
+    "buildability": {
+      "known": 25,
+      "verified_or_derived": 25
+    }
+  },
+  "verified_auth_apps": 21,
+  "unknown_auth_apps": 79,
+  "average_confidence": 0.3179,
+  "evidence": {
+    "total": 67,
+    "average_per_app": 0.67,
+    "apps_with_zero_evidence": [
+      "Ahrefs",
+      "Aircall",
+      "Airtable",
+      "Amazon Selling Partner API",
+      "Asana",
+      "Binance",
+      "Brex",
+      "Bright Data",
+      "Clay",
+      "ClickUp",
+      "Coda",
+      "Consensus",
+      "Copper",
+      "DealCloud",
+      "Devin",
+      "Discord",
+      "Fathom",
+      "Freshdesk",
+      "Front",
+      "Gladly",
+      "GoHighLevel",
+      "Google Ads",
+      "Gorgias",
+      "Grain",
+      "Gumroad",
+      "Harvest",
+      "Help Scout",
+      "Intercom",
+      "Klaviyo",
+      "Lark",
+      "Linear",
+      "LinkedIn Ads",
+      "LiveAgent",
+      "Magento / Adobe Commerce",
+      "Mailchimp",
+      "Meta Ads",
+      "MongoDB Atlas",
+      "Neo4j",
+      "Netlify",
+      "NotebookLM",
+      "Notion",
+      "Paygent Connect",
+      "Pinterest",
+      "PitchBook",
+      "Plaid",
+      "Podio",
+      "Pylon",
+      "QuickBooks",
+      "Ramp",
+      "Reducto",
+      "SE Ranking",
+      "SendGrid",
+      "Sherlock",
+      "Shopify",
+      "Smartsheet",
+      "Snowflake",
+      "Squarespace",
+      "Telegram",
+      "Threads",
+      "Twenty",
+      "Twilio",
+      "Vonage",
+      "Waterfall.io",
+      "WhatsApp Business",
+      "Xero",
+      "YouTube Transcript",
+      "Zendesk",
+      "Zoho Cliq",
+      "fanbasis",
+      "iPayX",
+      "systeme.io"
+    ],
+    "by_source_type": {
+      "official_api_docs": 16,
+      "official_auth_docs": 8,
+      "official_docs": 28,
+      "official_mcp": 7,
+      "third_party": 8
+    },
+    "official": 59,
+    "third_party": 8,
+    "direct": 62,
+    "verified": 62,
+    "deterministic_rejections": {
+      "credential_trial_mismatches_rejected": 82,
+      "false_positive_evidence_rejected": 283,
+      "official_source_replacements": 0,
+      "question_passages_rejected": 23
+    }
+  },
+  "duplicates": [],
+  "missing_fields": {
+    "description": 95,
+    "auth_methods": 79,
+    "credential_access": 100,
+    "api_types": 84,
+    "api_breadth": 98,
+    "mcp_status": 0,
+    "buildability": 75
+  },
+  "evidence_integrity_failures": [],
+  "suspicious_or_inconsistent_fields": []
+}

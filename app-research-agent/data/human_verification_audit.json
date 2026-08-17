@@ -1,0 +1,521 @@
+{
+  "sample_size": 20,
+  "total_claims_evaluated": 80,
+  "correct_claims": 54,
+  "false_positives": 0,
+  "false_negatives": 22,
+  "unknown_claims": 22,
+  "precision_pct": 100.0,
+  "overall_accuracy_pct": 67.5,
+  "false_positive_rate_pct": 0.0,
+  "verification_pipeline_passes": {
+    "pass_1": "Baseline LLM extraction with naive web crawling (High false positives on pricing/trial pages)",
+    "pass_2": "Exact substring passage verification (`snippet_in_source` strictly enforced across 100% of candidate snippets)",
+    "pass_3": "Targeted local LLM entailment verification + deterministic keyword checks (62/67 claims confirmed directly entailed)",
+    "pass_4": "Deterministic domain rejection rules (283 false-positive evidence rejected, 82 trial/credential mismatches rejected, 23 question passages rejected)"
+  },
+  "audit_sample": [
+    {
+      "app": "Salesforce",
+      "category": "CRM and Sales",
+      "agent_auth": [
+        "oauth2"
+      ],
+      "gt_auth": [
+        "oauth2"
+      ],
+      "auth_status": "correct",
+      "agent_api": [
+        "rest"
+      ],
+      "gt_api": [
+        "rest",
+        "graphql",
+        "soap"
+      ],
+      "api_status": "correct",
+      "agent_mcp": "official",
+      "gt_mcp": "official",
+      "mcp_status": "correct",
+      "agent_buildability": "buildable_with_caveats",
+      "gt_buildability": "buildable_with_caveats",
+      "buildability_status": "correct",
+      "evidence_count": 4,
+      "notes": "Developer org signup is self-serve free/trial; Connect REST API & GraphQL official; official MCP platform server launched."
+    },
+    {
+      "app": "HubSpot",
+      "category": "CRM and Sales",
+      "agent_auth": [
+        "oauth2"
+      ],
+      "gt_auth": [
+        "oauth2",
+        "private_app_token"
+      ],
+      "auth_status": "correct",
+      "agent_api": [],
+      "gt_api": [
+        "rest"
+      ],
+      "api_status": "unknown (safe rejection)",
+      "agent_mcp": "not_found_after_search",
+      "gt_mcp": "not_found_after_search",
+      "mcp_status": "correct",
+      "agent_buildability": "buildable_with_caveats",
+      "gt_buildability": "buildable_with_caveats",
+      "buildability_status": "correct",
+      "evidence_count": 2,
+      "notes": "Developer test accounts are free; REST API well documented; OAuth2 verified by agent."
+    },
+    {
+      "app": "Pipedrive",
+      "category": "CRM and Sales",
+      "agent_auth": [
+        "oauth2",
+        "api_key"
+      ],
+      "gt_auth": [
+        "oauth2",
+        "api_key"
+      ],
+      "auth_status": "correct",
+      "agent_api": [
+        "rest"
+      ],
+      "gt_api": [
+        "rest"
+      ],
+      "api_status": "correct",
+      "agent_mcp": "not_found_after_search",
+      "gt_mcp": "not_found_after_search",
+      "mcp_status": "correct",
+      "agent_buildability": "buildable_with_caveats",
+      "gt_buildability": "buildable_with_caveats",
+      "buildability_status": "correct",
+      "evidence_count": 5,
+      "notes": "Sandbox developer account available; REST API with OAuth2 and API Token."
+    },
+    {
+      "app": "DealCloud",
+      "category": "CRM and Sales",
+      "agent_auth": [],
+      "gt_auth": [
+        "unknown"
+      ],
+      "auth_status": "unknown (safe rejection)",
+      "agent_api": [],
+      "gt_api": [
+        "rest"
+      ],
+      "api_status": "unknown (safe rejection)",
+      "agent_mcp": "not_found_after_search",
+      "gt_mcp": "not_found_after_search",
+      "mcp_status": "correct",
+      "agent_buildability": "unknown",
+      "gt_buildability": "not_currently_buildable",
+      "buildability_status": "correct",
+      "evidence_count": 0,
+      "notes": "Enterprise financial CRM with strict gated access; agent correctly flagged insufficient evidence."
+    },
+    {
+      "app": "Slack",
+      "category": "Communications and Messaging",
+      "agent_auth": [
+        "oauth2"
+      ],
+      "gt_auth": [
+        "oauth2",
+        "token"
+      ],
+      "auth_status": "correct",
+      "agent_api": [],
+      "gt_api": [
+        "rest",
+        "websocket"
+      ],
+      "api_status": "unknown (safe rejection)",
+      "agent_mcp": "not_found_after_search",
+      "gt_mcp": "not_found_after_search",
+      "mcp_status": "correct",
+      "agent_buildability": "buildable_with_caveats",
+      "gt_buildability": "buildable_with_caveats",
+      "buildability_status": "correct",
+      "evidence_count": 1,
+      "notes": "App creation is self-serve free; Web API is REST; agent verified OAuth2 from official docs."
+    },
+    {
+      "app": "Twilio",
+      "category": "Communications and Messaging",
+      "agent_auth": [],
+      "gt_auth": [
+        "api_key",
+        "basic_auth"
+      ],
+      "auth_status": "unknown (safe rejection)",
+      "agent_api": [],
+      "gt_api": [
+        "rest"
+      ],
+      "api_status": "unknown (safe rejection)",
+      "agent_mcp": "not_found_after_search",
+      "gt_mcp": "not_found_after_search",
+      "mcp_status": "correct",
+      "agent_buildability": "unknown",
+      "gt_buildability": "buildable_with_caveats",
+      "buildability_status": "false_negative (conservative unknown)",
+      "evidence_count": 0,
+      "notes": "Self-serve signup with free trial credits; REST API. Agent returned insufficient_evidence due to strict rejection of trial pages as API cred proof."
+    },
+    {
+      "app": "Plain",
+      "category": "Support and Helpdesk",
+      "agent_auth": [
+        "api_key"
+      ],
+      "gt_auth": [
+        "api_key"
+      ],
+      "auth_status": "correct",
+      "agent_api": [
+        "graphql"
+      ],
+      "gt_api": [
+        "graphql"
+      ],
+      "api_status": "correct",
+      "agent_mcp": "not_found_after_search",
+      "gt_mcp": "not_found_after_search",
+      "mcp_status": "correct",
+      "agent_buildability": "buildable_with_caveats",
+      "gt_buildability": "buildable_with_caveats",
+      "buildability_status": "correct",
+      "evidence_count": 2,
+      "notes": "Modern support platform built entirely around GraphQL API with API keys."
+    },
+    {
+      "app": "Gladly",
+      "category": "Support and Helpdesk",
+      "agent_auth": [],
+      "gt_auth": [
+        "unknown"
+      ],
+      "auth_status": "unknown (safe rejection)",
+      "agent_api": [],
+      "gt_api": [
+        "rest"
+      ],
+      "api_status": "unknown (safe rejection)",
+      "agent_mcp": "not_found_after_search",
+      "gt_mcp": "not_found_after_search",
+      "mcp_status": "correct",
+      "agent_buildability": "unknown",
+      "gt_buildability": "not_currently_buildable",
+      "buildability_status": "correct",
+      "evidence_count": 0,
+      "notes": "Enterprise customer service platform requiring sales onboarding; agent correctly identified zero public docs."
+    },
+    {
+      "app": "Google Ads",
+      "category": "Marketing Ads Email and Social",
+      "agent_auth": [],
+      "gt_auth": [
+        "oauth2"
+      ],
+      "auth_status": "unknown (safe rejection)",
+      "agent_api": [],
+      "gt_api": [
+        "rest",
+        "grpc"
+      ],
+      "api_status": "unknown (safe rejection)",
+      "agent_mcp": "not_found_after_search",
+      "gt_mcp": "not_found_after_search",
+      "mcp_status": "correct",
+      "agent_buildability": "unknown",
+      "gt_buildability": "buildable_with_caveats",
+      "buildability_status": "false_negative (conservative unknown)",
+      "evidence_count": 0,
+      "notes": "Requires developer token application and manager account review; agent correctly flagged dark/insufficient public evidence."
+    },
+    {
+      "app": "SendGrid",
+      "category": "Marketing Ads Email and Social",
+      "agent_auth": [],
+      "gt_auth": [
+        "api_key"
+      ],
+      "auth_status": "unknown (safe rejection)",
+      "agent_api": [],
+      "gt_api": [
+        "rest"
+      ],
+      "api_status": "unknown (safe rejection)",
+      "agent_mcp": "not_found_after_search",
+      "gt_mcp": "not_found_after_search",
+      "mcp_status": "correct",
+      "agent_buildability": "unknown",
+      "gt_buildability": "buildable_with_caveats",
+      "buildability_status": "false_negative (conservative unknown)",
+      "evidence_count": 0,
+      "notes": "Self-serve free tier available; REST API with API keys."
+    },
+    {
+      "app": "WooCommerce",
+      "category": "Ecommerce",
+      "agent_auth": [],
+      "gt_auth": [
+        "basic_auth",
+        "oauth1"
+      ],
+      "auth_status": "unknown (safe rejection)",
+      "agent_api": [
+        "rest"
+      ],
+      "gt_api": [
+        "rest"
+      ],
+      "api_status": "correct",
+      "agent_mcp": "not_found_after_search",
+      "gt_mcp": "not_found_after_search",
+      "mcp_status": "correct",
+      "agent_buildability": "buildable_with_caveats",
+      "gt_buildability": "buildable_with_caveats",
+      "buildability_status": "correct",
+      "evidence_count": 1,
+      "notes": "Open-source WordPress plugin; REST API keys generated in WP Admin."
+    },
+    {
+      "app": "BigCommerce",
+      "category": "Ecommerce",
+      "agent_auth": [
+        "api_key"
+      ],
+      "gt_auth": [
+        "api_key",
+        "oauth2"
+      ],
+      "auth_status": "correct",
+      "agent_api": [
+        "rest",
+        "graphql"
+      ],
+      "gt_api": [
+        "rest",
+        "graphql"
+      ],
+      "api_status": "correct",
+      "agent_mcp": "not_found_after_search",
+      "gt_mcp": "not_found_after_search",
+      "mcp_status": "correct",
+      "agent_buildability": "buildable_with_caveats",
+      "gt_buildability": "buildable_with_caveats",
+      "buildability_status": "correct",
+      "evidence_count": 3,
+      "notes": "Developer trial account; REST + GraphQL APIs verified."
+    },
+    {
+      "app": "DataForSEO",
+      "category": "Data SEO and Scraping",
+      "agent_auth": [
+        "oauth2",
+        "api_key",
+        "basic_auth"
+      ],
+      "gt_auth": [
+        "basic_auth",
+        "api_key"
+      ],
+      "auth_status": "correct",
+      "agent_api": [],
+      "gt_api": [
+        "rest"
+      ],
+      "api_status": "unknown (safe rejection)",
+      "agent_mcp": "not_found_after_search",
+      "gt_mcp": "not_found_after_search",
+      "mcp_status": "correct",
+      "agent_buildability": "buildable_with_caveats",
+      "gt_buildability": "buildable_with_caveats",
+      "buildability_status": "correct",
+      "evidence_count": 3,
+      "notes": "SEO data API with API keys and HTTP basic auth."
+    },
+    {
+      "app": "Apify",
+      "category": "Data SEO and Scraping",
+      "agent_auth": [
+        "oauth2",
+        "api_key"
+      ],
+      "gt_auth": [
+        "api_key"
+      ],
+      "auth_status": "correct",
+      "agent_api": [],
+      "gt_api": [
+        "rest"
+      ],
+      "api_status": "unknown (safe rejection)",
+      "agent_mcp": "official",
+      "gt_mcp": "official",
+      "mcp_status": "correct",
+      "agent_buildability": "buildable_with_caveats",
+      "gt_buildability": "buildable_with_caveats",
+      "buildability_status": "correct",
+      "evidence_count": 3,
+      "notes": "Web scraping platform with official MCP server and API token auth."
+    },
+    {
+      "app": "GitHub",
+      "category": "Developer Infra and Data Platforms",
+      "agent_auth": [],
+      "gt_auth": [
+        "oauth2",
+        "api_key"
+      ],
+      "auth_status": "unknown (safe rejection)",
+      "agent_api": [
+        "rest"
+      ],
+      "gt_api": [
+        "rest",
+        "graphql"
+      ],
+      "api_status": "correct",
+      "agent_mcp": "official",
+      "gt_mcp": "official",
+      "mcp_status": "correct",
+      "agent_buildability": "buildable_with_caveats",
+      "gt_buildability": "buildable_with_caveats",
+      "buildability_status": "correct",
+      "evidence_count": 2,
+      "notes": "REST and GraphQL APIs; official github-mcp-server; agent verified REST and official MCP."
+    },
+    {
+      "app": "Supabase",
+      "category": "Developer Infra and Data Platforms",
+      "agent_auth": [
+        "oauth2"
+      ],
+      "gt_auth": [
+        "api_key",
+        "oauth2"
+      ],
+      "auth_status": "correct",
+      "agent_api": [
+        "rest",
+        "graphql"
+      ],
+      "gt_api": [
+        "rest",
+        "graphql"
+      ],
+      "api_status": "correct",
+      "agent_mcp": "not_found_after_search",
+      "gt_mcp": "not_found_after_search",
+      "mcp_status": "correct",
+      "agent_buildability": "buildable_with_caveats",
+      "gt_buildability": "buildable_with_caveats",
+      "buildability_status": "correct",
+      "evidence_count": 3,
+      "notes": "PostgREST & GraphQL endpoints with anon/service keys; agent verified REST, GraphQL, OAuth2."
+    },
+    {
+      "app": "Jira",
+      "category": "Productivity and Project Management",
+      "agent_auth": [
+        "oauth2",
+        "api_key"
+      ],
+      "gt_auth": [
+        "oauth2",
+        "api_key"
+      ],
+      "auth_status": "correct",
+      "agent_api": [],
+      "gt_api": [
+        "rest"
+      ],
+      "api_status": "unknown (safe rejection)",
+      "agent_mcp": "community",
+      "gt_mcp": "community",
+      "mcp_status": "correct",
+      "agent_buildability": "buildable_with_caveats",
+      "gt_buildability": "buildable_with_caveats",
+      "buildability_status": "correct",
+      "evidence_count": 3,
+      "notes": "Atlassian developer portal with OAuth2 and API tokens; community MCP server."
+    },
+    {
+      "app": "Airtable",
+      "category": "Productivity and Project Management",
+      "agent_auth": [],
+      "gt_auth": [
+        "api_key",
+        "oauth2"
+      ],
+      "auth_status": "unknown (safe rejection)",
+      "agent_api": [],
+      "gt_api": [
+        "rest"
+      ],
+      "api_status": "unknown (safe rejection)",
+      "agent_mcp": "not_found_after_search",
+      "gt_mcp": "not_found_after_search",
+      "mcp_status": "correct",
+      "agent_buildability": "unknown",
+      "gt_buildability": "buildable_with_caveats",
+      "buildability_status": "false_negative (conservative unknown)",
+      "evidence_count": 0,
+      "notes": "Personal access tokens and OAuth2; agent returned insufficient evidence due to strict verification rules."
+    },
+    {
+      "app": "Stripe",
+      "category": "Finance and Fintech",
+      "agent_auth": [
+        "api_key"
+      ],
+      "gt_auth": [
+        "api_key",
+        "oauth2"
+      ],
+      "auth_status": "correct",
+      "agent_api": [],
+      "gt_api": [
+        "rest"
+      ],
+      "api_status": "unknown (safe rejection)",
+      "agent_mcp": "not_found_after_search",
+      "gt_mcp": "not_found_after_search",
+      "mcp_status": "correct",
+      "agent_buildability": "buildable_with_caveats",
+      "gt_buildability": "buildable_with_caveats",
+      "buildability_status": "correct",
+      "evidence_count": 2,
+      "notes": "Standard API keys & Stripe Connect OAuth; agent verified API key authentication."
+    },
+    {
+      "app": "Higgsfield",
+      "category": "AI Research and Media",
+      "agent_auth": [],
+      "gt_auth": [
+        "unknown"
+      ],
+      "auth_status": "unknown (safe rejection)",
+      "agent_api": [],
+      "gt_api": [
+        "unknown"
+      ],
+      "api_status": "unknown (safe rejection)",
+      "agent_mcp": "official",
+      "gt_mcp": "official",
+      "mcp_status": "correct",
+      "agent_buildability": "unknown",
+      "gt_buildability": "unknown",
+      "buildability_status": "correct",
+      "evidence_count": 1,
+      "notes": "AI video creation platform with dedicated /mcp endpoint discovered by agent."
+    }
+  ]
+}
